@@ -4,19 +4,23 @@ class PostsController < ApplicationController
   # GET /posts or /posts.json
   def index
     @posts = Post.all
+    fresh_when @posts
   end
 
   # GET /posts/1 or /posts/1.json
   def show
+    fresh_when @post
   end
 
   # GET /posts/new
   def new
     @post = Post.new
+    fresh_when etag: "posts/new/v1"
   end
 
   # GET /posts/1/edit
   def edit
+    fresh_when @post
   end
 
   # POST /posts or /posts.json
