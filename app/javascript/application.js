@@ -26,3 +26,4 @@ if ("serviceWorker" in navigator) {
     }
   });
 }
+import "@hotwired/turbo-rails"
