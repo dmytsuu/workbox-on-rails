@@ -61,7 +61,7 @@ if (workbox) {
         new CacheableResponsePlugin({ statuses: [0, 200] }),
         new ExpirationPlugin({ maxEntries: 50, maxAgeSeconds: 24 * 60 * 60 }),
         new BroadcastUpdatePlugin({
-          headersToCheck: ["ETag"]
+          headersToCheck: ["ETag", "Last-Modified", "Content-Length"]
         })
       ]
     })
