@@ -21,7 +21,7 @@ if ("serviceWorker" in navigator) {
       // Refresh if current page was updated
       if (cacheName === "pages" && updatedURL === window.location.href) {
         console.log("Page content updated, refreshing...");
-        window.location.reload();
+        Turbo.visit(window.location.href, { action: "replace" });
       }
     }
   });
