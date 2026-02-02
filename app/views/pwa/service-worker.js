@@ -78,10 +78,10 @@ if (workbox) {
     const isTurboNavigation = request.destination === "" &&
                               request.headers.has("x-turbo-request-id") &&
                               acceptsHtml;
-    const isTurboFrame = request.headers.has("Turbo-Frame");
+    const isTurboFrame = request.headers.has("Turbo-Frame") && acceptsHtml;
 
-    // Match regular document requests OR Turbo Drive navigations
-    const willMatch = isDocument || isTurboNavigation;
+    // Match regular document requests, Turbo Drive navigations, OR Turbo Frame requests
+    const willMatch = (isDocument || isTurboNavigation) && !isTurboFrame;
 
     console.log("[SW Debug] Document route check:", {
       url: url.href,
