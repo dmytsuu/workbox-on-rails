@@ -1,0 +1,51 @@
+<style>
+  .skeleton {
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .skeleton-text {
+    height: 1em;
+    margin-bottom: 0.5em;
+  }
+
+  .skeleton-title {
+    height: 1.5em;
+    width: 120px;
+    margin-bottom: 1em;
+  }
+
+  .skeleton-link {
+    display: inline-block;
+    height: 1em;
+    width: 100px;
+    margin-right: 0.5em;
+  }
+
+  .skeleton-button {
+    height: 2em;
+    width: 120px;
+    margin-top: 0.5em;
+  }
+</style>
+
+<div id="post_skeleton">
+  <div>
+    <%# <strong>Title:</strong> %>
+    <div class="skeleton skeleton-title"></div>
+  </div>
+</div>
+
+<div>
+  <span class="skeleton skeleton-link"></span>
+  <span class="skeleton skeleton-link"></span>
+
+  <div class="skeleton skeleton-button"></div>
+</div>
