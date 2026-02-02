@@ -1,5 +1,6 @@
 // Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
-// import "@hotwired/turbo-rails"
+import "@hotwired/turbo-rails"
+import { Idiomorph } from "idiomorph"
 
 // Turbo.session.drive = false;
 
@@ -13,12 +14,17 @@ if ("serviceWorker" in navigator) {
 
       if (cacheName === "pages" && updatedURL === window.location.href) {
         const cache = await caches.open(cacheName);
-        const updatedResponse = await cache.match(updatedURL);
+        // Use ignoreVary because Turbo requests have different Accept headers
+        const updatedResponse = await cache.match(updatedURL, { ignoreVary: true });
+        if (!updatedResponse) {
+          console.warn("Could not find cached response for:", updatedURL);
+          return;
+        }
         const updatedText = await updatedResponse.text();
 
         const parser = new DOMParser();
         const newDoc = parser.parseFromString(updatedText, "text/html");
-        document.body.innerHTML = newDoc.body.innerHTML;
+        Idiomorph.morph(document.body, newDoc.body, { morphStyle: "innerHTML" });
       }
     }
   });

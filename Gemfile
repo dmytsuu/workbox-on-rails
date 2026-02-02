@@ -56,3 +56,5 @@ group :development do
 end
 
 gem "turbo-rails", "~> 2.0"
+
+gem "openssl", "~> 4.0"
